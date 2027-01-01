@@ -186,7 +186,7 @@ footer .f-copy { flex-basis: 100%; padding-top: 14px; border-top: 1px solid rgba
 .open-badge.open::before { background: var(--green); box-shadow: 0 0 0 4px rgba(30, 143, 78, .2); }
 .map-link { color: var(--orange); font-weight: 700; }
 
-/* volunteer popup */
+/* WhatsApp invitation popup */
 .vol { border: 0; border-radius: 24px; padding: 40px 28px 28px; width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; background: #3b3b3d; color: #fff; text-align: center; margin: auto; }
 .vol::backdrop { background: rgba(0, 0, 0, .55); }
 .vol h2 { color: #fff; margin-bottom: 4px; }
@@ -194,7 +194,7 @@ footer .f-copy { flex-basis: 100%; padding-top: 14px; border-top: 1px solid rgba
 .vol p { color: #d7d4cb; margin: 0 auto 16px; }
 .vol ul { list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .vol li { background: rgba(255, 255, 255, .1); border-radius: 999px; padding: 6px 14px; }
-.vol .btn { background: var(--yellow); color: #3b3b3d; }
+.vol .btn.wa { background: #25d366; color: #073b1c; }
 .vol small { display: block; margin-top: 14px; color: #d7d4cb; }
 .vol-close { position: absolute; inset-block-start: 10px; inset-inline-end: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
 .vol-close:hover { background: rgba(255, 255, 255, .15); }

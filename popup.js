@@ -1,9 +1,9 @@
-// Volunteer popup: opens once automatically (10s after load or at ~half-page scroll),
-// then stays quiet for 14 days on that device. Links with [data-volunteer] reopen it.
+// WhatsApp invitation popup: opens once automatically (10s after load or at ~half-page scroll),
+// then stays quiet for 14 days on that device. 
 (function () {
-  const dlg = document.getElementById("volunteer-dialog");
+  const dlg = document.getElementById("join-dialog");
   if (!dlg || typeof dlg.showModal !== "function") return;
-  const KEY = "volunteerPopupClosedAt", QUIET_DAYS = 14, DELAY_MS = 10000;
+  const KEY = "joinPopupClosedAt", QUIET_DAYS = 14, DELAY_MS = 10000;
 
   const recentlyClosed = () => {
     try { return Date.now() - Number(localStorage.getItem(KEY)) < QUIET_DAYS * 864e5; }
@@ -14,6 +14,7 @@
   dlg.addEventListener("close", () => {
     try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
   });
+  dlg.querySelector(".btn").addEventListener("click", () => dlg.close());
   dlg.querySelector(".vol-close").addEventListener("click", () => dlg.close());
   // click on the backdrop (the dialog element itself, outside its content box) closes it
   dlg.addEventListener("click", (e) => {
@@ -21,8 +22,6 @@
     const r = dlg.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
   });
-  document.querySelectorAll("[data-volunteer]").forEach((a) =>
-    a.addEventListener("click", (e) => { e.preventDefault(); open(); }));
 
   if (recentlyClosed()) return;
   let done = false;
